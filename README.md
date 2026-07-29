@@ -8,8 +8,8 @@ pinned: false
 ---
 
 <div align="center">
-  <h1> Multi-Board Job to Telegram Bot</h1>
-  <p>An automated, zero-dependency async scraper that extracts job matches from 5 major job boards (including MENA & Remote platforms) and delivers them straight to your Telegram channel.</p>
+  <h1> HR Jobs Telegram Bot</h1>
+  <p>An automated async scraper for HR vacancies, delivered straight to a Telegram channel.</p>
 </div>
 
 <hr />
@@ -48,8 +48,8 @@ Create a `.env` file in the root folder:
 | Variable                  | Description                                                                           |
 | ------------------------- | ------------------------------------------------------------------------------------- |
 | `TELEGRAM_BOT_TOKEN`      | Token provided by `@BotFather` on Telegram.                                           |
-| `TELEGRAM_CHAT_ID`        | Your chat or channel ID. **For channels, you must include the `-100` prefix!**        |
-| `LINKEDIN_KEYWORDS`       | Comma-separated list of job titles (e.g., `frontend, fullstack, react`)               |
+| `TELEGRAM_CHAT_ID`        | Target channel ID. Defaults to `-1003920384046`.                                      |
+| `LINKEDIN_KEYWORDS`       | Optional comma-separated override for the built-in HR role list.                      |
 | `LINKEDIN_LOCATIONS`      | Comma-separated list of locations (e.g., `Egypt, Saudi Arabia, United Arab Emirates`) |
 | `SCRAPE_INTERVAL_MINUTES` | Frequency of the scraping loop in minutes (e.g., `10`)                                |
 
@@ -88,7 +88,7 @@ If you want to run or test the bot locally on your PC:
    ```
 
 3. **Set Up Environments**
-   Add your `.env` configuration as detailed above.
+   Copy `.env.example` to `.env`, then add your `TELEGRAM_BOT_TOKEN`. The channel ID and HR title list are already configured.
 
 4. **Launch the Bot**
    ```bash

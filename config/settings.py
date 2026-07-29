@@ -6,10 +6,22 @@ load_dotenv()
 
 # Telegram Bot Configuration
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "-1003920384046")
 
 # LinkedIn Scraping Settings (Comma-separated)
-_keywords = os.getenv("LINKEDIN_KEYWORDS", "frontend, backend, fullstack, node, react, developer, tester, ui, ux, ai, .net, php, python, java, golang, go, c++, ruby, rust, angular, vue, django, spring, ios, android, flutter, react native, swift, kotlin, devops, machine learning, ml")
+DEFAULT_HR_JOB_TITLES = (
+    "Compensation and Benefits Senior Manager, Compensation and Benefits Manager, "
+    "Compensation and Benefits Senior, Compensation and Benefits Specialist, "
+    "HR Director, HR Senior Manager, HR Manager, HR Section Head, HR Supervisor, "
+    "HR Senior, HR Specialist, HR Generalist, HR Coordinator, HRIS, HRBP, "
+    "OD Manager, OD Section Head, OD Supervisor, Senior OD, OD Specialist, "
+    "Payroll Manager, Payroll Supervisor, Senior Payroll, Payroll Specialist, "
+    "Personnel Manager, Personnel Section Head, Personnel Supervisor, Senior Personnel, "
+    "Personnel Specialist, Personnel Clerk, Recruitment Manager, Recruitment Supervisor, "
+    "Senior Recruiter, Recruitment Specialist, Training and Development Manager, "
+    "Training and Development Supervisor, Senior Training Specialist, Training Specialist"
+)
+_keywords = os.getenv("LINKEDIN_KEYWORDS", DEFAULT_HR_JOB_TITLES)
 LINKEDIN_KEYWORDS = [k.strip() for k in _keywords.split(",") if k.strip()]
 
 _locations = os.getenv("LINKEDIN_LOCATIONS", "Egypt, Saudi Arabia, United States")
