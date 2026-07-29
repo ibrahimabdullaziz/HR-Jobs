@@ -19,6 +19,7 @@ from scraper.wuzzuf import scrape_wuzzuf_jobs
 from scraper.gulftalent import scrape_gulftalent_jobs
 from telegram_bot.notifier import TelegramNotifier
 from filters.company_filter import filter_muted_companies
+from filters.title_filter import filter_relevant_titles
 
 # Configure Loguru
 logger.remove()
@@ -104,6 +105,9 @@ async def scrape_and_notify(repo: JobRepository, notifier: TelegramNotifier):
 
     # ── Company blocklist filter ──
     all_jobs = filter_muted_companies(all_jobs)
+
+    all_jobs = filter_relevant_titles(all_jobs, LINKEDIN_KEYWORDS)
+    logger.info(f"[{cycle_id}] After HR title filter: {len(all_jobs)} jobs remain.")
     logger.info(f"[{cycle_id}] After company filter: {len(all_jobs)} jobs remain.")
 
     if not all_jobs:
@@ -120,6 +124,15 @@ async def scrape_and_notify(repo: JobRepository, notifier: TelegramNotifier):
 
     # Retrieve Pending & Notify
     unsent_jobs = repo.get_unsent_jobs()
+    relevant_unsent_jobs = filter_relevant_titles(unsent_jobs, LINKEDIN_KEYWORDS)
+    excluded_unsent_jobs = len(unsent_jobs) - len(relevant_unsent_jobs)
+    if excluded_unsent_jobs:
+        for job in unsent_jobs:
+            if job not in relevant_unsent_jobs:
+                repo.mark_as_sent(job.job_id)
+        logger.info(f"[{cycle_id}] Marked {excluded_unsent_jobs} queued non-HR job(s) as skipped.")
+
+    unsent_jobs = relevant_unsent_jobs
     if unsent_jobs:
         await notifier.send_job_alerts(unsent_jobs, repo)
     else:
